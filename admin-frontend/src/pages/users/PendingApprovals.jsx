@@ -79,6 +79,16 @@ export default function PendingApprovals() {
     },
     { key: 'created_at', label: 'تاریخ ثبت‌نام', render: (row) => toJalaliString(row.created_at) },
     {
+      key: 'tajweed_audio',
+      label: 'نمونه صوت تجوید',
+      render: (row) =>
+        row.tajweed_audio_url ? (
+          <audio controls preload="none" style={{ height: 32, maxWidth: 220 }} src={row.tajweed_audio_url} />
+        ) : (
+          <span className="text-muted">-</span>
+        ),
+    },
+    {
       key: 'actions',
       label: 'عملیات',
       render: (row) => {

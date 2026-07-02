@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import api, { ApiError } from '../../api/client'
-import FormField, { TextInput, Textarea, Select } from '../../components/FormField'
+import FormField, { TextInput, Textarea } from '../../components/FormField'
 import LoadingSpinner from '../../components/LoadingSpinner'
+import SearchableSelect from '../../components/SearchableSelect'
 
 const EMPTY_FORM = {
   api_key: '',
@@ -186,11 +187,18 @@ export default function AiSettings() {
               </FormField>
 
               <FormField label="زبان پیش‌فرض" htmlFor="default_language" error={fieldErrors.default_language?.[0]}>
-                <Select id="default_language" invalid={!!fieldErrors.default_language} value={form.default_language} onChange={(e) => setField('default_language', e.target.value)}>
-                  <option value="fa">فارسی</option>
-                  <option value="en">انگلیسی</option>
-                  <option value="ar">عربی</option>
-                </Select>
+                <SearchableSelect
+                  id="default_language"
+                  invalid={!!fieldErrors.default_language}
+                  value={form.default_language}
+                  onChange={(v) => setField('default_language', v)}
+                  placeholder="انتخاب کنید"
+                  options={[
+                    { value: 'fa', label: 'فارسی' },
+                    { value: 'en', label: 'انگلیسی' },
+                    { value: 'ar', label: 'عربی' },
+                  ]}
+                />
               </FormField>
 
               <FormField label="زمان انتظار (ثانیه)" htmlFor="timeout_seconds" error={fieldErrors.timeout_seconds?.[0]}>

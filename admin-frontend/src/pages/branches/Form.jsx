@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import api, { ApiError } from '../../api/client'
-import FormField, { TextInput, Textarea, Select } from '../../components/FormField'
+import FormField, { TextInput, Textarea } from '../../components/FormField'
 import LoadingSpinner from '../../components/LoadingSpinner'
+import SearchableSelect from '../../components/SearchableSelect'
 
 const EMPTY_FORM = {
   name: '',
@@ -143,15 +144,16 @@ export default function BranchForm() {
 
             {isEdit ? (
               <FormField label="وضعیت" htmlFor="status" error={fieldErrors.status?.[0]}>
-                <Select
+                <SearchableSelect
                   id="status"
                   invalid={!!fieldErrors.status}
                   value={form.status}
-                  onChange={(e) => setField('status', e.target.value)}
-                >
-                  <option value="active">فعال</option>
-                  <option value="inactive">غیرفعال</option>
-                </Select>
+                  onChange={(v) => setField('status', v)}
+                  options={[
+                    { value: 'active', label: 'فعال' },
+                    { value: 'inactive', label: 'غیرفعال' },
+                  ]}
+                />
               </FormField>
             ) : null}
 

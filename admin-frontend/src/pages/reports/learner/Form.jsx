@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
 import api, { ApiError } from '../../../api/client'
 import { useAuth } from '../../../context/AuthContext'
-import FormField, { Select, TextInput, Textarea } from '../../../components/FormField'
+import FormField, { TextInput, Textarea } from '../../../components/FormField'
+import SearchableSelect from '../../../components/SearchableSelect'
 import JalaliDatePicker from '../../../components/JalaliDatePicker'
 import LoadingSpinner from '../../../components/LoadingSpinner'
 
@@ -170,54 +171,43 @@ export default function LearnerReportForm() {
       <form onSubmit={handleSubmit}>
         <div className="form-grid">
           <FormField label="قرآن‌آموز" htmlFor="learner_id" required error={fieldErrors.learner_id?.[0]}>
-            <Select
+            <SearchableSelect
               id="learner_id"
               value={form.learner_id}
-              onChange={handleChange('learner_id')}
+              onChange={(v) => handleChange('learner_id')({ target: { value: v } })}
               invalid={!!fieldErrors.learner_id}
-              required
-            >
-              <option value="">انتخاب کنید...</option>
-              {learners.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {`${l.first_name || ''} ${l.last_name || ''}`.trim() || `#${l.id}`}
-                </option>
-              ))}
-            </Select>
+              placeholder="انتخاب کنید..."
+              options={learners.map((l) => ({
+                value: l.id,
+                label: `${l.first_name || ''} ${l.last_name || ''}`.trim() || `#${l.id}`,
+              }))}
+            />
           </FormField>
 
           <FormField label="مربی" htmlFor="teacher_id" error={fieldErrors.teacher_id?.[0]} hint="اختیاری">
-            <Select
+            <SearchableSelect
               id="teacher_id"
               value={form.teacher_id}
-              onChange={handleChange('teacher_id')}
+              onChange={(v) => handleChange('teacher_id')({ target: { value: v } })}
               invalid={!!fieldErrors.teacher_id}
-            >
-              <option value="">بدون مربی</option>
-              {teachers.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {`${t.first_name || ''} ${t.last_name || ''}`.trim() || `#${t.id}`}
-                </option>
-              ))}
-            </Select>
+              emptyLabel="بدون مربی"
+              options={teachers.map((t) => ({
+                value: t.id,
+                label: `${t.first_name || ''} ${t.last_name || ''}`.trim() || `#${t.id}`,
+              }))}
+            />
           </FormField>
 
           <FormField label="شعبه" htmlFor="branch_id" required error={fieldErrors.branch_id?.[0]}>
             {isOrgManager ? (
-              <Select
+              <SearchableSelect
                 id="branch_id"
                 value={form.branch_id}
-                onChange={handleChange('branch_id')}
+                onChange={(v) => handleChange('branch_id')({ target: { value: v } })}
                 invalid={!!fieldErrors.branch_id}
-                required
-              >
-                <option value="">انتخاب کنید...</option>
-                {branches.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.name}
-                  </option>
-                ))}
-              </Select>
+                placeholder="انتخاب کنید..."
+                options={branches.map((b) => ({ value: b.id, label: b.name }))}
+              />
             ) : (
               <TextInput id="branch_id" value={form.branch_id} disabled />
             )}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import api, { ApiError } from '../../api/client'
 import DataTable from '../../components/DataTable'
 import ConfirmDialog from '../../components/ConfirmDialog'
+import SearchableSelect from '../../components/SearchableSelect'
 import { toJalaliString } from '../../utils/jalali'
 
 export default function AssignmentList() {
@@ -142,35 +143,23 @@ export default function AssignmentList() {
         <form onSubmit={handleCreate} style={{ display: 'flex', gap: 12, alignItems: 'flex-end', flexWrap: 'wrap' }}>
           <div className="form-field" style={{ minWidth: 220 }}>
             <label htmlFor="learner_id">قرآن‌آموز</label>
-            <select
+            <SearchableSelect
               id="learner_id"
-              className="form-control"
               value={learnerId}
-              onChange={(e) => setLearnerId(e.target.value)}
-            >
-              <option value="">انتخاب کنید...</option>
-              {learners.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {userLabel(u)}
-                </option>
-              ))}
-            </select>
+              onChange={setLearnerId}
+              placeholder="انتخاب کنید..."
+              options={learners.map((u) => ({ value: u.id, label: userLabel(u) }))}
+            />
           </div>
           <div className="form-field" style={{ minWidth: 220 }}>
             <label htmlFor="teacher_id">مربی</label>
-            <select
+            <SearchableSelect
               id="teacher_id"
-              className="form-control"
               value={teacherId}
-              onChange={(e) => setTeacherId(e.target.value)}
-            >
-              <option value="">انتخاب کنید...</option>
-              {teachers.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {userLabel(u)}
-                </option>
-              ))}
-            </select>
+              onChange={setTeacherId}
+              placeholder="انتخاب کنید..."
+              options={teachers.map((u) => ({ value: u.id, label: userLabel(u) }))}
+            />
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <button type="submit" className="btn btn-primary" disabled={creating}>

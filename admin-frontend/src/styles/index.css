@@ -910,3 +910,20 @@ table.data-table tbody tr:hover {
 .chip-tab.is-active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
 .cover-link-row { display: flex; gap: 8px; }
 .cover-link-row .form-control { flex: 1; }
+
+/* ---------- Searchable select (کمبوباکس قابل‌جستجو) ---------- */
+.searchable-select { position: relative; }
+.searchable-select-trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; text-align: start; cursor: pointer; background: var(--color-surface);
+}
+.searchable-select-trigger:disabled { cursor: not-allowed; opacity: 0.6; }
+.searchable-select-trigger .placeholder-text { color: var(--color-text-muted); }
+.searchable-select-menu { left: 0; right: 0; width: 100%; min-width: 0; padding: 0; }
+.searchable-select-search { padding: 8px; border-bottom: 1px solid var(--color-border); }
+.searchable-select-search .form-control { margin: 0; }
+.searchable-select-options { max-height: 260px; overflow-y: auto; }
+.searchable-select-option.is-highlighted { background: #f0f2ef; }
+.searchable-select-option.is-selected { font-weight: 700; color: var(--color-primary); }
+.searchable-select-empty { color: var(--color-text-muted); cursor: default; }
+.searchable-select-empty:hover { background: transparent; }

@@ -5,11 +5,11 @@ import { useAuth } from '../../../context/AuthContext'
 import DataTable from '../../../components/DataTable'
 import StatusBadge from '../../../components/StatusBadge'
 import ConfirmDialog from '../../../components/ConfirmDialog'
-import { Select, TextInput } from '../../../components/FormField'
+import { TextInput } from '../../../components/FormField'
+import SearchableSelect from '../../../components/SearchableSelect'
 import JalaliDatePicker from '../../../components/JalaliDatePicker'
 
 const ATTENDANCE_OPTIONS = [
-  { value: '', label: 'همه وضعیت‌ها' },
   { value: 'present', label: 'حاضر' },
   { value: 'excused_absence', label: 'غیبت موجه' },
   { value: 'unexcused_absence', label: 'غیبت غیرموجه' },
@@ -233,13 +233,12 @@ export default function LearnerReportList() {
           />
           <JalaliDatePicker value={dateFrom} onChange={(v) => setDateFrom(v)} placeholder="از تاریخ" />
           <JalaliDatePicker value={dateTo} onChange={(v) => setDateTo(v)} placeholder="تا تاریخ" />
-          <Select value={attendance} onChange={(e) => setAttendance(e.target.value)}>
-            {ATTENDANCE_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </Select>
+          <SearchableSelect
+            value={attendance}
+            onChange={(v) => setAttendance(v)}
+            emptyLabel="همه وضعیت‌ها"
+            options={ATTENDANCE_OPTIONS}
+          />
           <TextInput
             type="number"
             placeholder="حداقل امتیاز"
@@ -258,19 +257,14 @@ export default function LearnerReportList() {
             min="0"
             max="100"
           />
-          <Select
+          <SearchableSelect
             value={sort}
-            onChange={(e) => {
-              setSort(e.target.value)
+            onChange={(v) => {
+              setSort(v)
               setPage(1)
             }}
-          >
-            {SORT_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </Select>
+            options={SORT_OPTIONS}
+          />
           <button type="submit" className="btn btn-primary btn-sm">
             اعمال فیلتر
           </button>

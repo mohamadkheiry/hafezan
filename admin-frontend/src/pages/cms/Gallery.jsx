@@ -5,9 +5,10 @@ import EmptyState from '../../components/EmptyState'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import StatusBadge from '../../components/StatusBadge'
-import FormField, { TextInput, Textarea, Select } from '../../components/FormField'
+import FormField, { TextInput, Textarea } from '../../components/FormField'
 import FileUploadField from '../../components/FileUploadField'
 import Icon from '../../components/Icon'
+import SearchableSelect from '../../components/SearchableSelect'
 
 const MEDIA_TYPE_LABELS = {
   image: 'تصویر',
@@ -183,15 +184,16 @@ export default function Gallery() {
               </FormField>
 
               <FormField label="وضعیت" htmlFor="status" error={fieldErrors.status?.[0]}>
-                <Select
+                <SearchableSelect
                   id="status"
                   invalid={!!fieldErrors.status}
                   value={form.status}
-                  onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}
-                >
-                  <option value="published">منتشرشده</option>
-                  <option value="draft">پیش‌نویس</option>
-                </Select>
+                  onChange={(v) => setForm((f) => ({ ...f, status: v }))}
+                  options={[
+                    { value: 'published', label: 'منتشرشده' },
+                    { value: 'draft', label: 'پیش‌نویس' },
+                  ]}
+                />
               </FormField>
 
               <FormField label="نوع رسانه" htmlFor="media_type" error={fieldErrors.media_type?.[0]}>

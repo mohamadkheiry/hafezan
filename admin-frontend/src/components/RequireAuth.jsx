@@ -9,7 +9,11 @@ export function RequireAuth() {
 
   if (loading) return <LoadingSpinner label="در حال بررسی نشست کاربری..." />
   if (!isAuthenticated) return <Navigate to="/login" state={{ from: location }} replace />
-  if (pendingApproval) return <Navigate to="/pending-approval" replace />
+  // اگر همین الان در صفحه‌ی «در انتظار تایید» هستیم، آن را رندر کن (نه ریدایرکت به خودش،
+  // که یک حلقه‌ی ریدایرکت بی‌پایان و صفحه‌ی سفید خالی ایجاد می‌کرد).
+  if (pendingApproval && location.pathname !== '/pending-approval') {
+    return <Navigate to="/pending-approval" replace />
+  }
 
   return <Outlet />
 }

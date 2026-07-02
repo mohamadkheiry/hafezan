@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import api, { ApiError } from '../api/client'
-import FormField, { TextInput, Select, Textarea } from '../components/FormField'
+import FormField, { TextInput, Textarea } from '../components/FormField'
 import FileUploadField from '../components/FileUploadField'
 import StatusBadge from '../components/StatusBadge'
 import LoadingSpinner from '../components/LoadingSpinner'
 import EmptyState from '../components/EmptyState'
+import SearchableSelect from '../components/SearchableSelect'
 import { roleLabel } from '../constants/roles'
 import { toJalaliString } from '../utils/jalali'
 
@@ -273,11 +274,17 @@ export default function Profile() {
               <TextInput id="father_name" name="father_name" value={editForm.father_name} onChange={handleEditChange} invalid={!!editFieldErrors.father_name} />
             </FormField>
             <FormField label="وضعیت تاهل" htmlFor="marital_status" error={editFieldErrors.marital_status?.[0]}>
-              <Select id="marital_status" name="marital_status" value={editForm.marital_status} onChange={handleEditChange} invalid={!!editFieldErrors.marital_status}>
-                <option value="">انتخاب کنید</option>
-                <option value="single">مجرد</option>
-                <option value="married">متاهل</option>
-              </Select>
+              <SearchableSelect
+                id="marital_status"
+                value={editForm.marital_status}
+                onChange={(v) => handleEditChange({ target: { name: 'marital_status', value: v } })}
+                invalid={!!editFieldErrors.marital_status}
+                emptyLabel="انتخاب کنید"
+                options={[
+                  { value: 'single', label: 'مجرد' },
+                  { value: 'married', label: 'متاهل' },
+                ]}
+              />
             </FormField>
             <FormField label="تحصیلات" htmlFor="education" error={editFieldErrors.education?.[0]}>
               <TextInput id="education" name="education" value={editForm.education} onChange={handleEditChange} invalid={!!editFieldErrors.education} />

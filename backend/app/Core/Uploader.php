@@ -11,7 +11,12 @@ class Uploader
     const RULES = [
         'tajweed' => [
             'ext' => ['mp3', 'wav', 'm4a'],
-            'mime' => ['audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav', 'audio/m4a', 'audio/mp4', 'audio/x-m4a'],
+            // تشخیص MIME فایل‌های صوتی بین سرورها/کتابخانه‌های libmagic مختلف بسیار متغیر است
+            // (مثلا m4a می‌تواند audio/mp4, audio/x-m4a, video/mp4 یا حتی application/octet-stream
+            // تشخیص داده شود)؛ به همین دلیل هر MIME که با audio/ شروع شود پذیرفته می‌شود، به‌همراه
+            // چند نوع رایج «ظرف MPEG-4» که گاهی برای فایل‌های m4a-فقط-صوتی گزارش می‌شوند.
+            // اعتبارسنجی اصلی همچنان بر عهده‌ی پسوند فایل (mp3/wav/m4a) است.
+            'mime' => ['audio/*', 'video/mp4', 'application/mp4', 'application/octet-stream'],
             'max_bytes' => 20 * 1024 * 1024,
             'dir' => 'tajweed',
             'type' => 'audio',
@@ -55,6 +60,22 @@ class Uploader
         ],
     ];
 
+    /** پشتیبانی از الگوی '*' در انتهای نوع MIME (مثل 'audio/*') در کنار مقادیر دقیق */
+    private static function mimeAllowed($realMime, array $allowedList)
+    {
+        foreach ($allowedList as $allowed) {
+            if (substr($allowed, -2) === '/*') {
+                $prefix = substr($allowed, 0, -1); // 'audio/'
+                if (strncasecmp((string) $realMime, $prefix, strlen($prefix)) === 0) {
+                    return true;
+                }
+            } elseif (strcasecmp($allowed, (string) $realMime) === 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * @return array ['ok'=>bool, 'error'=>?string, 'media'=>?array]
      */
@@ -85,7 +106,7 @@ class Uploader
         $finfo = finfo_open(FILEINFO_MIME_TYPE);
         $realMime = finfo_file($finfo, $file['tmp_name']);
         finfo_close($finfo);
-        if (!in_array($realMime, $rule['mime'], true)) {
+        if (!self::mimeAllowed($realMime, $rule['mime'])) {
             return ['ok' => false, 'error' => 'نوع محتوای فایل با فرمت مجاز مطابقت ندارد.'];
         }
 

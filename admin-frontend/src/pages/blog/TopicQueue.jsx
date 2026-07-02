@@ -4,7 +4,8 @@ import { useAuth } from '../../context/AuthContext'
 import DataTable from '../../components/DataTable'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import StatusBadge from '../../components/StatusBadge'
-import FormField, { TextInput, Textarea, Select } from '../../components/FormField'
+import FormField, { TextInput, Textarea } from '../../components/FormField'
+import SearchableSelect from '../../components/SearchableSelect'
 
 const LANGUAGES = [
   { key: 'fa', label: 'فارسی' },
@@ -259,14 +260,13 @@ export default function BlogTopicQueue() {
               </FormField>
 
               <FormField label="دسته‌بندی" htmlFor="category_id" error={fieldErrors.category_id?.[0]}>
-                <Select id="category_id" value={form.category_id} onChange={(e) => setForm((f) => ({ ...f, category_id: e.target.value }))}>
-                  <option value="">بدون دسته‌بندی</option>
-                  {categories.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.translations?.fa?.name || `#${c.id}`}
-                    </option>
-                  ))}
-                </Select>
+                <SearchableSelect
+                  id="category_id"
+                  value={form.category_id}
+                  onChange={(v) => setForm((f) => ({ ...f, category_id: v }))}
+                  emptyLabel="بدون دسته‌بندی"
+                  options={categories.map((c) => ({ value: c.id, label: c.translations?.fa?.name || `#${c.id}` }))}
+                />
               </FormField>
 
               <FormField label="اولویت (۱ تا ۱۰)" htmlFor="priority" error={fieldErrors.priority?.[0]}>
@@ -274,13 +274,13 @@ export default function BlogTopicQueue() {
               </FormField>
 
               <FormField label="طول محتوا" htmlFor="length_target" error={fieldErrors.length_target?.[0]}>
-                <Select id="length_target" value={form.length_target} onChange={(e) => setForm((f) => ({ ...f, length_target: e.target.value }))}>
-                  {LENGTH_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </Select>
+                <SearchableSelect
+                  id="length_target"
+                  value={form.length_target}
+                  onChange={(v) => setForm((f) => ({ ...f, length_target: v }))}
+                  placeholder="انتخاب کنید"
+                  options={LENGTH_OPTIONS}
+                />
               </FormField>
 
               <FormField label="لحن نگارش" htmlFor="tone" error={fieldErrors.tone?.[0]}>
@@ -292,14 +292,16 @@ export default function BlogTopicQueue() {
               </FormField>
 
               <FormField label="وضعیت پس از تولید" htmlFor="publish_after_generation" error={fieldErrors.publish_after_generation?.[0]}>
-                <Select
+                <SearchableSelect
                   id="publish_after_generation"
                   value={form.publish_after_generation}
-                  onChange={(e) => setForm((f) => ({ ...f, publish_after_generation: e.target.value }))}
-                >
-                  <option value="draft">پیش‌نویس</option>
-                  <option value="published">انتشار خودکار</option>
-                </Select>
+                  onChange={(v) => setForm((f) => ({ ...f, publish_after_generation: v }))}
+                  placeholder="انتخاب کنید"
+                  options={[
+                    { value: 'draft', label: 'پیش‌نویس' },
+                    { value: 'published', label: 'انتشار خودکار' },
+                  ]}
+                />
               </FormField>
             </div>
 
@@ -336,20 +338,14 @@ export default function BlogTopicQueue() {
 
       <div className="card">
         <div className="table-toolbar">
-          <select
-            className="form-control"
+          <SearchableSelect
             value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value)
+            onChange={(v) => {
+              setStatusFilter(v)
               setPage(1)
             }}
-          >
-            {STATUS_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
+            options={STATUS_OPTIONS}
+          />
         </div>
 
         <DataTable columns={columns} rows={rows} loading={loading} meta={meta} onPageChange={setPage} emptyTitle="موضوعی یافت نشد." />

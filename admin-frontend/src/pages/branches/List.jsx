@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext'
 import DataTable from '../../components/DataTable'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import StatusBadge from '../../components/StatusBadge'
+import SearchableSelect from '../../components/SearchableSelect'
 
 export default function BranchList() {
   const { hasPermission } = useAuth()
@@ -110,18 +111,18 @@ export default function BranchList() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <select
-            className="form-control"
+          <SearchableSelect
             value={status}
-            onChange={(e) => {
-              setStatus(e.target.value)
+            onChange={(v) => {
+              setStatus(v)
               setPage(1)
             }}
-          >
-            <option value="">همه وضعیت‌ها</option>
-            <option value="active">فعال</option>
-            <option value="inactive">غیرفعال</option>
-          </select>
+            emptyLabel="همه وضعیت‌ها"
+            options={[
+              { value: 'active', label: 'فعال' },
+              { value: 'inactive', label: 'غیرفعال' },
+            ]}
+          />
           <button type="submit" className="btn btn-outline">
             جستجو
           </button>

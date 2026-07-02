@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import Icon from '../components/Icon'
 
 export default function PendingApproval() {
   const { logout, user } = useAuth()
@@ -13,7 +14,9 @@ export default function PendingApproval() {
   return (
     <div className="centered-page">
       <div className="auth-card" style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: 44, marginBottom: 12 }}>⏳</div>
+        <div style={{ marginBottom: 12, color: 'var(--color-accent)' }}>
+          <Icon name="pending" size={44} />
+        </div>
         <h2 style={{ color: 'var(--color-primary-dark)' }}>در انتظار تایید</h2>
         <p style={{ color: 'var(--color-text-muted)' }}>
           {user ? `${user.first_name} ${user.last_name} عزیز، ` : ''}

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import api, { ApiError } from '../../api/client'
-import FormField, { TextInput, Textarea, Select } from '../../components/FormField'
+import FormField, { TextInput, Textarea } from '../../components/FormField'
 import LoadingSpinner from '../../components/LoadingSpinner'
 import CoverImageField from '../../components/CoverImageField'
+import SearchableSelect from '../../components/SearchableSelect'
 
 const LOCALES = [
   { key: 'fa', label: 'فارسی' },
@@ -214,23 +215,28 @@ export default function BlogArticleForm() {
             <div className="form-section-title">تنظیمات مقاله</div>
             <div className="form-grid">
               <FormField label="دسته‌بندی" htmlFor="category_id" error={fieldErrors.category_id?.[0]}>
-                <Select id="category_id" value={form.category_id} onChange={(e) => setForm((f) => ({ ...f, category_id: e.target.value }))}>
-                  <option value="">بدون دسته‌بندی</option>
-                  {categories.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.translations?.fa?.name || `#${c.id}`}
-                    </option>
-                  ))}
-                </Select>
+                <SearchableSelect
+                  id="category_id"
+                  value={form.category_id}
+                  onChange={(v) => setForm((f) => ({ ...f, category_id: v }))}
+                  emptyLabel="بدون دسته‌بندی"
+                  options={categories.map((c) => ({ value: c.id, label: c.translations?.fa?.name || `#${c.id}` }))}
+                />
               </FormField>
 
               <FormField label="وضعیت" htmlFor="status" error={fieldErrors.status?.[0]}>
-                <Select id="status" value={form.status} onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}>
-                  <option value="draft">پیش‌نویس</option>
-                  <option value="scheduled">زمان‌بندی‌شده</option>
-                  <option value="published">منتشرشده</option>
-                  <option value="needs_review">نیازمند بازبینی</option>
-                </Select>
+                <SearchableSelect
+                  id="status"
+                  value={form.status}
+                  onChange={(v) => setForm((f) => ({ ...f, status: v }))}
+                  placeholder="انتخاب کنید"
+                  options={[
+                    { value: 'draft', label: 'پیش‌نویس' },
+                    { value: 'scheduled', label: 'زمان‌بندی‌شده' },
+                    { value: 'published', label: 'منتشرشده' },
+                    { value: 'needs_review', label: 'نیازمند بازبینی' },
+                  ]}
+                />
               </FormField>
 
               <FormField label="آدرس Canonical" htmlFor="canonical_url" error={fieldErrors.canonical_url?.[0]}>

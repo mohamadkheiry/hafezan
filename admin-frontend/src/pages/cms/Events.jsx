@@ -6,7 +6,8 @@ import ConfirmDialog from '../../components/ConfirmDialog'
 import StatusBadge from '../../components/StatusBadge'
 import EmptyState from '../../components/EmptyState'
 import LoadingSpinner from '../../components/LoadingSpinner'
-import FormField, { TextInput, Select } from '../../components/FormField'
+import FormField, { TextInput } from '../../components/FormField'
+import SearchableSelect from '../../components/SearchableSelect'
 import TranslatableContentForm from '../../components/TranslatableContentForm'
 import JalaliDatePicker from '../../components/JalaliDatePicker'
 import CoverImageField from '../../components/CoverImageField'
@@ -252,15 +253,16 @@ export default function Events() {
                 </FormField>
 
                 <FormField label="وضعیت" htmlFor="status" error={fieldErrors.status?.[0]}>
-                  <Select
+                  <SearchableSelect
                     id="status"
                     invalid={!!fieldErrors.status}
                     value={form.status}
-                    onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}
-                  >
-                    <option value="draft">پیش‌نویس</option>
-                    <option value="published">منتشرشده</option>
-                  </Select>
+                    onChange={(v) => setForm((f) => ({ ...f, status: v }))}
+                    options={[
+                      { value: 'draft', label: 'پیش‌نویس' },
+                      { value: 'published', label: 'منتشرشده' },
+                    ]}
+                  />
                 </FormField>
 
                 <FormField label="تاریخ رویداد" htmlFor="event_date" error={fieldErrors.event_date?.[0]}>
@@ -311,18 +313,18 @@ export default function Events() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <select
-            className="form-control"
+          <SearchableSelect
             value={status}
-            onChange={(e) => {
-              setStatus(e.target.value)
+            onChange={(v) => {
+              setStatus(v)
               setPage(1)
             }}
-          >
-            <option value="">همه وضعیت‌ها</option>
-            <option value="draft">پیش‌نویس</option>
-            <option value="published">منتشرشده</option>
-          </select>
+            emptyLabel="همه وضعیت‌ها"
+            options={[
+              { value: 'draft', label: 'پیش‌نویس' },
+              { value: 'published', label: 'منتشرشده' },
+            ]}
+          />
           <button type="submit" className="btn btn-outline">
             جستجو
           </button>

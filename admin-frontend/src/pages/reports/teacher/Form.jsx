@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
 import api, { ApiError } from '../../../api/client'
 import { useAuth } from '../../../context/AuthContext'
-import FormField, { Select, TextInput, Textarea } from '../../../components/FormField'
+import FormField, { TextInput, Textarea } from '../../../components/FormField'
+import SearchableSelect from '../../../components/SearchableSelect'
 import JalaliDatePicker from '../../../components/JalaliDatePicker'
 import LoadingSpinner from '../../../components/LoadingSpinner'
 
@@ -189,20 +190,17 @@ export default function TeacherReportForm() {
         <div className="form-grid">
           <FormField label="مربی" htmlFor="teacher_id" required error={fieldErrors.teacher_id?.[0]}>
             {isManager ? (
-              <Select
+              <SearchableSelect
                 id="teacher_id"
                 value={form.teacher_id}
-                onChange={handleChange('teacher_id')}
+                onChange={(v) => handleChange('teacher_id')({ target: { value: v } })}
                 invalid={!!fieldErrors.teacher_id}
-                required
-              >
-                <option value="">انتخاب کنید...</option>
-                {teachers.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {`${t.first_name || ''} ${t.last_name || ''}`.trim() || `#${t.id}`}
-                  </option>
-                ))}
-              </Select>
+                placeholder="انتخاب کنید..."
+                options={teachers.map((t) => ({
+                  value: t.id,
+                  label: `${t.first_name || ''} ${t.last_name || ''}`.trim() || `#${t.id}`,
+                }))}
+              />
             ) : (
               <TextInput id="teacher_id" value={form.teacher_id} disabled />
             )}
@@ -210,20 +208,14 @@ export default function TeacherReportForm() {
 
           <FormField label="شعبه" htmlFor="branch_id" required error={fieldErrors.branch_id?.[0]}>
             {isOrgManager ? (
-              <Select
+              <SearchableSelect
                 id="branch_id"
                 value={form.branch_id}
-                onChange={handleChange('branch_id')}
+                onChange={(v) => handleChange('branch_id')({ target: { value: v } })}
                 invalid={!!fieldErrors.branch_id}
-                required
-              >
-                <option value="">انتخاب کنید...</option>
-                {branches.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.name}
-                  </option>
-                ))}
-              </Select>
+                placeholder="انتخاب کنید..."
+                options={branches.map((b) => ({ value: b.id, label: b.name }))}
+              />
             ) : (
               <TextInput id="branch_id" value={form.branch_id} disabled />
             )}

@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext'
 import DataTable from '../../components/DataTable'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import StatusBadge from '../../components/StatusBadge'
+import SearchableSelect from '../../components/SearchableSelect'
 import { toJalaliString } from '../../utils/jalali'
 
 const SORT_OPTIONS = [
@@ -266,74 +267,62 @@ export default function UserList() {
             onChange={(e) => setSearch(e.target.value)}
           />
           {isOrgManager ? (
-            <select
-              className="form-control"
+            <SearchableSelect
               value={branchId}
-              onChange={(e) => {
-                setBranchId(e.target.value)
+              onChange={(v) => {
+                setBranchId(v)
                 setPage(1)
               }}
-            >
-              <option value="">همه شعبه‌ها</option>
-              {branches.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.name}
-                </option>
-              ))}
-            </select>
+              emptyLabel="همه شعبه‌ها"
+              options={branches.map((b) => ({ value: b.id, label: b.name }))}
+            />
           ) : null}
-          <select
-            className="form-control"
+          <SearchableSelect
             value={status}
-            onChange={(e) => {
-              setStatus(e.target.value)
+            onChange={(v) => {
+              setStatus(v)
               setPage(1)
             }}
-          >
-            <option value="">همه وضعیت‌ها</option>
-            <option value="pending">در انتظار تایید</option>
-            <option value="approved">تایید شده</option>
-            <option value="rejected">رد شده</option>
-            <option value="inactive">غیرفعال</option>
-          </select>
-          <select
-            className="form-control"
+            emptyLabel="همه وضعیت‌ها"
+            options={[
+              { value: 'pending', label: 'در انتظار تایید' },
+              { value: 'approved', label: 'تایید شده' },
+              { value: 'rejected', label: 'رد شده' },
+              { value: 'inactive', label: 'غیرفعال' },
+            ]}
+          />
+          <SearchableSelect
             value={nationality}
-            onChange={(e) => {
-              setNationality(e.target.value)
+            onChange={(v) => {
+              setNationality(v)
               setPage(1)
             }}
-          >
-            <option value="">همه ملیت‌ها</option>
-            <option value="iranian">ایرانی</option>
-            <option value="non_iranian">غیرایرانی</option>
-          </select>
-          <select
-            className="form-control"
+            emptyLabel="همه ملیت‌ها"
+            options={[
+              { value: 'iranian', label: 'ایرانی' },
+              { value: 'non_iranian', label: 'غیرایرانی' },
+            ]}
+          />
+          <SearchableSelect
             value={gender}
-            onChange={(e) => {
-              setGender(e.target.value)
+            onChange={(v) => {
+              setGender(v)
               setPage(1)
             }}
-          >
-            <option value="">همه جنسیت‌ها</option>
-            <option value="male">مرد</option>
-            <option value="female">زن</option>
-          </select>
-          <select
-            className="form-control"
+            emptyLabel="همه جنسیت‌ها"
+            options={[
+              { value: 'male', label: 'مرد' },
+              { value: 'female', label: 'زن' },
+            ]}
+          />
+          <SearchableSelect
             value={sort}
-            onChange={(e) => {
-              setSort(e.target.value)
+            onChange={(v) => {
+              setSort(v)
               setPage(1)
             }}
-          >
-            {SORT_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
+            options={SORT_OPTIONS}
+          />
           <button type="submit" className="btn btn-outline">
             جستجو
           </button>

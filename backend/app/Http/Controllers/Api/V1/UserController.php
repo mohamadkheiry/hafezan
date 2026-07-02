@@ -374,6 +374,19 @@ class UserController extends Controller
         );
     }
 
+    /** آدرس قابل پخش فایل صوتی تجوید - برای بازبینی توسط مسئول شعبه/مربی هنگام تایید ثبت‌نام */
+    private function tajweedAudioUrl($mediaId)
+    {
+        if (!$mediaId) {
+            return null;
+        }
+        $media = Database::fetchOne(
+            "SELECT disk_path FROM `" . Database::table('media_files') . "` WHERE id = :id",
+            ['id' => $mediaId]
+        );
+        return $media ? \App\Core\Uploader::toUrl($media['disk_path']) : null;
+    }
+
     private function presentUser(array $u, $withRoles = false)
     {
         $out = [
@@ -391,6 +404,7 @@ class UserController extends Controller
             'birth_date' => $u['birth_date'],
             'birth_date_jalali' => $u['birth_date'] ? \App\Core\JalaliDate::toJalaliString($u['birth_date']) : null,
             'created_at' => $u['created_at'],
+            'tajweed_audio_url' => $this->tajweedAudioUrl($u['tajweed_audio_media_id'] ?? null),
         ];
         if ($withRoles) {
             $out['roles'] = Auth::rolesFor($u['id']);

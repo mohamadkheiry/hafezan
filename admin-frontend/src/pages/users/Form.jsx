@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import api, { ApiError } from '../../api/client'
 import { useAuth } from '../../context/AuthContext'
-import FormField, { TextInput, Select, Textarea } from '../../components/FormField'
+import FormField, { TextInput, Textarea } from '../../components/FormField'
 import FileUploadField from '../../components/FileUploadField'
 import JalaliDatePicker from '../../components/JalaliDatePicker'
 import LoadingSpinner from '../../components/LoadingSpinner'
+import SearchableSelect from '../../components/SearchableSelect'
 
 const EMPTY_FORM = {
   username: '',
@@ -364,16 +365,17 @@ export default function UserForm() {
               </FormField>
 
               <FormField label="ملیت" htmlFor="nationality" required error={fieldErrors.nationality?.[0]}>
-                <Select
+                <SearchableSelect
                   id="nationality"
                   invalid={!!fieldErrors.nationality}
                   value={form.nationality}
-                  onChange={(e) => setField('nationality', e.target.value)}
+                  onChange={(v) => setField('nationality', v)}
                   disabled={isEdit}
-                >
-                  <option value="iranian">ایرانی</option>
-                  <option value="non_iranian">غیرایرانی</option>
-                </Select>
+                  options={[
+                    { value: 'iranian', label: 'ایرانی' },
+                    { value: 'non_iranian', label: 'غیرایرانی' },
+                  ]}
+                />
               </FormField>
 
               {form.nationality === 'iranian' ? (
@@ -397,16 +399,17 @@ export default function UserForm() {
               )}
 
               <FormField label="جنسیت" htmlFor="gender" error={fieldErrors.gender?.[0]}>
-                <Select
+                <SearchableSelect
                   id="gender"
                   invalid={!!fieldErrors.gender}
                   value={form.gender}
-                  onChange={(e) => setField('gender', e.target.value)}
-                >
-                  <option value="">انتخاب کنید</option>
-                  <option value="male">مرد</option>
-                  <option value="female">زن</option>
-                </Select>
+                  onChange={(v) => setField('gender', v)}
+                  emptyLabel="انتخاب کنید"
+                  options={[
+                    { value: 'male', label: 'مرد' },
+                    { value: 'female', label: 'زن' },
+                  ]}
+                />
               </FormField>
 
               <FormField label="تاریخ تولد" htmlFor="birth_date" error={fieldErrors.birth_date?.[0]}>
@@ -419,16 +422,17 @@ export default function UserForm() {
               </FormField>
 
               <FormField label="وضعیت تاهل" htmlFor="marital_status" error={fieldErrors.marital_status?.[0]}>
-                <Select
+                <SearchableSelect
                   id="marital_status"
                   invalid={!!fieldErrors.marital_status}
                   value={form.marital_status}
-                  onChange={(e) => setField('marital_status', e.target.value)}
-                >
-                  <option value="">انتخاب کنید</option>
-                  <option value="single">مجرد</option>
-                  <option value="married">متاهل</option>
-                </Select>
+                  onChange={(v) => setField('marital_status', v)}
+                  emptyLabel="انتخاب کنید"
+                  options={[
+                    { value: 'single', label: 'مجرد' },
+                    { value: 'married', label: 'متاهل' },
+                  ]}
+                />
               </FormField>
             </div>
           </div>
@@ -507,20 +511,14 @@ export default function UserForm() {
                   {branchLocked ? (
                     <TextInput id="branch_id" value={lockedBranchLabel} disabled readOnly />
                   ) : (
-                    <Select
+                    <SearchableSelect
                       id="branch_id"
                       invalid={!!fieldErrors.branch_id}
                       value={form.branch_id}
-                      onChange={(e) => setField('branch_id', e.target.value)}
-                      required
-                    >
-                      <option value="">انتخاب کنید</option>
-                      {branches.map((b) => (
-                        <option key={b.id} value={b.id}>
-                          {b.name}
-                        </option>
-                      ))}
-                    </Select>
+                      onChange={(v) => setField('branch_id', v)}
+                      placeholder="انتخاب کنید"
+                      options={branches.map((b) => ({ value: b.id, label: b.name }))}
+                    />
                   )}
                 </FormField>
               </div>
@@ -542,9 +540,18 @@ export default function UserForm() {
             </div>
           ) : null}
 
-          {!isEdit ? (
-            <div className="form-section">
-              <div className="form-section-title">فایل صوتی تجوید</div>
+          <div className="form-section">
+            <div className="form-section-title">فایل صوتی تجوید</div>
+            {isEdit ? (
+              existingAudioUrl ? (
+                <div className="form-field">
+                  <label>نمونه صوت ارسال‌شده توسط کاربر</label>
+                  <audio controls preload="none" style={{ width: '100%', maxWidth: 360 }} src={existingAudioUrl} />
+                </div>
+              ) : (
+                <p className="text-muted" style={{ marginTop: 0 }}>کاربر فایل صوتی تجوید ارسال نکرده است.</p>
+              )
+            ) : (
               <FileUploadField
                 id="tajweed_audio"
                 label="فایل صوتی تجوید (اختیاری)"
@@ -553,8 +560,8 @@ export default function UserForm() {
                 onChange={setTajweedAudio}
                 existingUrl={existingAudioUrl}
               />
-            </div>
-          ) : null}
+            )}
+          </div>
 
           <div className="form-actions">
             <button type="submit" className="btn btn-primary" disabled={submitting}>
@@ -597,19 +604,13 @@ export default function UserForm() {
           <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end', flexWrap: 'wrap' }}>
             <div className="form-field" style={{ minWidth: 220, marginBottom: 0 }}>
               <label htmlFor="branch_change">شعبه جدید</label>
-              <select
+              <SearchableSelect
                 id="branch_change"
-                className="form-control"
                 value={branchChangeId}
-                onChange={(e) => setBranchChangeId(e.target.value)}
-              >
-                <option value="">انتخاب کنید</option>
-                {branches.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.name}
-                  </option>
-                ))}
-              </select>
+                onChange={setBranchChangeId}
+                placeholder="انتخاب کنید"
+                options={branches.map((b) => ({ value: b.id, label: b.name }))}
+              />
             </div>
             <button
               type="button"

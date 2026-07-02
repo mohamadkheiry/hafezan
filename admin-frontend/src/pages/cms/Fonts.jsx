@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import api, { ApiError } from '../../api/client'
 import Icon from '../../components/Icon'
 import ConfirmDialog from '../../components/ConfirmDialog'
+import SearchableSelect from '../../components/SearchableSelect'
 
 const LOCALE_KEYS = [
   { key: 'font_family_default', label: 'فونت پیش‌فرض کل سیستم' },
@@ -154,10 +155,12 @@ export default function Fonts() {
         {LOCALE_KEYS.map((k) => (
           <div className="form-field" key={k.key}>
             <label>{k.label}</label>
-            <select className="form-control" value={assign[k.key] || ''} onChange={(e) => setAssign((a) => ({ ...a, [k.key]: e.target.value }))}>
-              <option value="">— پیش‌فرض —</option>
-              {options.map((o) => <option key={o} value={o}>{o}</option>)}
-            </select>
+            <SearchableSelect
+              value={assign[k.key] || ''}
+              onChange={(v) => setAssign((a) => ({ ...a, [k.key]: v }))}
+              emptyLabel="— پیش‌فرض —"
+              options={options.map((o) => ({ value: o, label: o }))}
+            />
           </div>
         ))}
         <button className="btn btn-primary" onClick={saveAssignments} disabled={saving}>

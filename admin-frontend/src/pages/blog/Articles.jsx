@@ -6,6 +6,7 @@ import DataTable from '../../components/DataTable'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import StatusBadge from '../../components/StatusBadge'
 import JalaliDatePicker from '../../components/JalaliDatePicker'
+import SearchableSelect from '../../components/SearchableSelect'
 import { toJalaliString } from '../../utils/jalali'
 
 const STATUS_OPTIONS = [
@@ -203,36 +204,20 @@ export default function BlogArticles() {
             value={filters.title}
             onChange={(e) => setFilter('title', e.target.value)}
           />
-          <select className="form-control" value={filters.category_id} onChange={(e) => setFilter('category_id', e.target.value)}>
-            <option value="">همه دسته‌بندی‌ها</option>
-            {categories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.translations?.fa?.name || `#${c.id}`}
-              </option>
-            ))}
-          </select>
-          <select className="form-control" value={filters.tag_id} onChange={(e) => setFilter('tag_id', e.target.value)}>
-            <option value="">همه برچسب‌ها</option>
-            {tags.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.translations?.fa?.name || `#${t.id}`}
-              </option>
-            ))}
-          </select>
-          <select className="form-control" value={filters.language} onChange={(e) => setFilter('language', e.target.value)}>
-            {LANGUAGE_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-          <select className="form-control" value={filters.status} onChange={(e) => setFilter('status', e.target.value)}>
-            {STATUS_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
+          <SearchableSelect
+            value={filters.category_id}
+            onChange={(v) => setFilter('category_id', v)}
+            emptyLabel="همه دسته‌بندی‌ها"
+            options={categories.map((c) => ({ value: c.id, label: c.translations?.fa?.name || `#${c.id}` }))}
+          />
+          <SearchableSelect
+            value={filters.tag_id}
+            onChange={(v) => setFilter('tag_id', v)}
+            emptyLabel="همه برچسب‌ها"
+            options={tags.map((t) => ({ value: t.id, label: t.translations?.fa?.name || `#${t.id}` }))}
+          />
+          <SearchableSelect value={filters.language} onChange={(v) => setFilter('language', v)} options={LANGUAGE_OPTIONS} />
+          <SearchableSelect value={filters.status} onChange={(v) => setFilter('status', v)} options={STATUS_OPTIONS} />
           <input
             className="form-control"
             placeholder="شناسه نویسنده"

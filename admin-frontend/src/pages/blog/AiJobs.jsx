@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import api, { ApiError } from '../../api/client'
 import DataTable from '../../components/DataTable'
 import StatusBadge from '../../components/StatusBadge'
+import SearchableSelect from '../../components/SearchableSelect'
 import { toJalaliString } from '../../utils/jalali'
 
 const STATUS_OPTIONS = [
@@ -123,20 +124,14 @@ export default function AiJobs() {
 
       <div className="card">
         <div className="table-toolbar">
-          <select
-            className="form-control"
+          <SearchableSelect
             value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value)
+            onChange={(v) => {
+              setStatusFilter(v)
               setPage(1)
             }}
-          >
-            {STATUS_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
+            options={STATUS_OPTIONS}
+          />
         </div>
 
         <DataTable columns={columns} rows={rows} loading={loading} meta={meta} onPageChange={setPage} emptyTitle="وظیفه‌ای یافت نشد." />

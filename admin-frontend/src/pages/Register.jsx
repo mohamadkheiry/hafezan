@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import api, { ApiError } from '../api/client'
-import FormField, { TextInput, Select, Textarea } from '../components/FormField'
+import FormField, { TextInput, Textarea } from '../components/FormField'
 import FileUploadField from '../components/FileUploadField'
 import JalaliDatePicker from '../components/JalaliDatePicker'
 import Icon from '../components/Icon'
 import CaptchaField from '../components/CaptchaField'
+import SearchableSelect from '../components/SearchableSelect'
 
 const USERNAME_PATTERN = /^[a-zA-Z0-9_.]{4,30}$/
 const MOBILE_PATTERN = /^[0-9+]{8,15}$/
@@ -294,11 +295,17 @@ export default function Register() {
               )}
 
               <FormField label="جنسیت" htmlFor="gender" error={fieldErrors.gender?.[0]}>
-                <Select id="gender" name="gender" value={form.gender} onChange={handleChange} invalid={!!fieldErrors.gender}>
-                  <option value="">انتخاب کنید</option>
-                  <option value="male">مرد</option>
-                  <option value="female">زن</option>
-                </Select>
+                <SearchableSelect
+                  id="gender"
+                  value={form.gender}
+                  onChange={(v) => handleChange({ target: { name: 'gender', value: v } })}
+                  invalid={!!fieldErrors.gender}
+                  emptyLabel="انتخاب کنید"
+                  options={[
+                    { value: 'male', label: 'مرد' },
+                    { value: 'female', label: 'زن' },
+                  ]}
+                />
               </FormField>
 
               <FormField label="نام پدر" htmlFor="father_name" error={fieldErrors.father_name?.[0]}>
@@ -315,11 +322,17 @@ export default function Register() {
               </FormField>
 
               <FormField label="وضعیت تاهل" htmlFor="marital_status" error={fieldErrors.marital_status?.[0]}>
-                <Select id="marital_status" name="marital_status" value={form.marital_status} onChange={handleChange} invalid={!!fieldErrors.marital_status}>
-                  <option value="">انتخاب کنید</option>
-                  <option value="single">مجرد</option>
-                  <option value="married">متاهل</option>
-                </Select>
+                <SearchableSelect
+                  id="marital_status"
+                  value={form.marital_status}
+                  onChange={(v) => handleChange({ target: { name: 'marital_status', value: v } })}
+                  invalid={!!fieldErrors.marital_status}
+                  emptyLabel="انتخاب کنید"
+                  options={[
+                    { value: 'single', label: 'مجرد' },
+                    { value: 'married', label: 'متاهل' },
+                  ]}
+                />
               </FormField>
             </div>
           </div>
@@ -360,14 +373,15 @@ export default function Register() {
           <div className="form-section">
             <div className="form-section-title">انتخاب شعبه</div>
             <FormField label="شعبه" htmlFor="branch_id" required error={fieldErrors.branch_id?.[0]}>
-              <Select id="branch_id" name="branch_id" value={form.branch_id} onChange={handleChange} invalid={!!fieldErrors.branch_id} disabled={branchesLoading}>
-                <option value="">{branchesLoading ? 'در حال بارگذاری...' : 'انتخاب کنید'}</option>
-                {branches.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.name}
-                  </option>
-                ))}
-              </Select>
+              <SearchableSelect
+                id="branch_id"
+                value={form.branch_id}
+                onChange={(v) => handleChange({ target: { name: 'branch_id', value: v } })}
+                invalid={!!fieldErrors.branch_id}
+                disabled={branchesLoading}
+                placeholder={branchesLoading ? 'در حال بارگذاری...' : 'انتخاب کنید'}
+                options={branches.map((b) => ({ value: b.id, label: b.name }))}
+              />
             </FormField>
           </div>
 
