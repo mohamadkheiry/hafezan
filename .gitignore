@@ -1,0 +1,28 @@
+# --- پروژه‌های دیگر در این پوشه (بدون ارتباط با تشکل قرآنی حافظان صادق) ---
+/FaceCropApp/
+/virtual_tryon/
+
+# --- فایل‌های بسته‌بندی‌شده (قابل بازتولید، نباید در تاریخچه گیت باشند) ---
+*.zip
+
+# --- Node ---
+admin-frontend/node_modules/
+admin-frontend/dist/
+npm-debug.log*
+
+# --- کانفیگ حساس و قفل نصاب (هرگز نباید commit شود) ---
+backend/config/config.php
+backend/config/installed.lock
+
+# --- فایل‌های آپلودی کاربران و داده‌های خصوصی سرور (نباید در گیت باشند) ---
+backend/storage/uploads/**
+!backend/storage/uploads/.htaccess
+backend/storage/private/logs/*
+backend/storage/private/cache/*
+backend/storage/private/sessions/*
+!backend/storage/private/**/.htaccess
+
+# --- OS / ادیتور ---
+.DS_Store
+Thumbs.db
+*.log

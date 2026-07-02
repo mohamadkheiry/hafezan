@@ -1,0 +1,27 @@
+RewriteEngine On
+RewriteBase /
+
+# جلوگیری از دسترسی مستقیم به پوشه‌های حساس (لایه دوم امنیتی، لایه اول .htaccess داخل هر پوشه است)
+RewriteRule ^(app|config|database|routes|cron)(/|$) - [F,L]
+
+# مسیرهای API -> api/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ api/index.php?__route=$1 [L,QSA]
+
+# پنل ادمین (React SPA) - فایل‌های واقعی مستقیم سرو می‌شوند، بقیه به index.html هدایت می‌شوند
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^admin(/.*)?$ admin/index.html [L]
+
+# باقی درخواست‌ها -> سایت عمومی
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?__route=$1 [L,QSA]
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+Options -Indexes
