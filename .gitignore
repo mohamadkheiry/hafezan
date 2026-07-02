@@ -3,7 +3,9 @@
 /virtual_tryon/
 
 # --- فایل‌های بسته‌بندی‌شده (قابل بازتولید، نباید در تاریخچه گیت باشند) ---
+# استثنا: hazefan-DEPLOY.zip عمداً نگه داشته می‌شود تا آخرین نسخه‌ی آماده‌ی انتشار همیشه در ریپو باشد.
 *.zip
+!hazefan-DEPLOY.zip
 
 # --- Node ---
 admin-frontend/node_modules/
